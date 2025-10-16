@@ -42,12 +42,11 @@ axiosInstance.interceptors.response.use(
             isRefreshing = true;
 
             try {
-                await axiosInstance.post('/auth/refresh/'); // refresh token
+                await axiosInstance.post('/auth/refresh/');
                 processQueue(null);
                 return axiosInstance(originalRequest);
             } catch (err) {
                 processQueue(err, null);
-                // If refresh fails, reject and let the app/middleware decide navigation
                 return Promise.reject(err);
             } finally {
                 isRefreshing = false;

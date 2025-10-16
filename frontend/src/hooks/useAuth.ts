@@ -24,7 +24,7 @@ export const useRegister = () => {
     return useMutation<AuthResponse, any, RegisterData>({
         mutationFn: registerUser,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['me'] }); // optionally refresh user profile
+            queryClient.invalidateQueries({ queryKey: ['me'] });
         },
     });
 };
@@ -35,7 +35,7 @@ export const useLogin = () => {
     return useMutation<AuthResponse, any, LoginData>({
         mutationFn: loginUser,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['me'] }); // refresh user profile on login
+            queryClient.invalidateQueries({ queryKey: ['me'] });
         },
     });
 };
@@ -46,7 +46,7 @@ export const useRefreshToken = () => {
     return useMutation<AuthResponse, any, void>({
         mutationFn: refreshToken,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['me'] }); // refresh user profile after token refresh
+            queryClient.invalidateQueries({ queryKey: ['me'] });
         },
     });
 };

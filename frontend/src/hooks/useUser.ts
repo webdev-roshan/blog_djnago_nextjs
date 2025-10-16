@@ -11,6 +11,6 @@ export const useUserProfile = () => {
     return useQuery<User, any>({
         queryKey: ['me'],
         queryFn: fetchUserProfile,
-        retry: false, // optional: do not retry if not authenticated
+        retry: false,
     });
 };
